@@ -72,27 +72,32 @@ Common Bootstrap utilities to reach for first:
 - Borders: `border`, `rounded-*`
 - Responsive: `col-md-6 col-lg-4`, `d-none d-lg-inline`
 
-### 2. Custom CSS classes (sparingly)
+### 2. Custom CSS classes (when needed)
 
-Define custom classes in `style.scss` only when:
+Define custom classes in `style.scss` when:
 
 - Bootstrap doesn't provide a utility for the pattern
 - A combination of utilities is repeated across many elements
-- The style is complex enough to warrant a named abstraction (e.g. `.hero-section`, `.service-card`)
+- The style is complex enough to warrant a named abstraction (e.g. `.hero-section`, `.feature-card`)
 
-Keep custom classes focused and composable. Avoid one-off classes that are only used once — a Bootstrap utility combination is usually better.
+Use SCSS variables (`$gray-900`, `$blue`, etc.) in custom classes — never hard-code hex values in HTML or use CSS custom properties (`var(--*)`).
 
-### 3. Inline styles (last resort)
+### 3. Inline styles (banned)
 
-Inline styles should only be used when the value is dynamic or cannot be expressed as a class:
+Do not use inline `style=""` attributes in HTML templates. The only exception is when the value is truly dynamic (rendered by Liquid from data), such as a background image URL:
 
 ```html
-<!-- Acceptable: dynamic data rendered as a style -->
+<!-- Acceptable: dynamic data that can't be a class -->
 <div style="background-image: url('{{ slide.image }}')">...</div>
 
-<!-- Avoid: static values that could be a class -->
+<!-- NOT acceptable: static values belong in style.scss -->
 <p style="font-size: 1.1rem; max-width: 700px">...</p>
+<footer style="background-color: var(--brand-dark)">...</footer>
 ```
+
+### 4. CSS custom properties (banned)
+
+Do not define or use CSS custom properties (`--cc-*`, `var(--*)`) in this project. Use SCSS variables in `style.scss` and Bootstrap's semantic color classes (`text-primary`, `bg-dark`, etc.) in HTML. SCSS variables are resolved at build time and don't add runtime indirection.
 
 ---
 
