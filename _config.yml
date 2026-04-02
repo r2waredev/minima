@@ -57,9 +57,17 @@ include:
   - _pages
 
 exclude:
+  - .agents
   - .gitignore
+  - __*
   - docker-compose.yml
   - Gemfile
   - Gemfile.lock
+  - justfile
   - LICENSE.txt
+  - node_modules
+  - package.json
+  - playwright.config.js
   - README.md
+  - STYLEGUIDE.md
+  - tests

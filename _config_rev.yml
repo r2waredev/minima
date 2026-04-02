@@ -1,0 +1,6 @@
+# Review (preview) build overrides
+# Merged on top of _config.yml for review builds only.
+
+google_analytics:    # blank — disables analytics on preview
+robots_allow: false  # block search engine indexing on preview
+pin_protect: "1234"  # require PIN to view the site
