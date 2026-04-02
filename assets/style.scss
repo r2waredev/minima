@@ -4,9 +4,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
 @import
-  "bootswatch/litera/_variables",
+  "variables",
   "bootstrap/bootstrap",
-  "bootswatch/litera/_bootswatch";
+  "bootswatch";
 
 // Custom font variables
 $font-family-heading: 'Bebas Neue', $font-family-sans-serif;
