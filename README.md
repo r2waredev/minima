@@ -5,8 +5,6 @@ A Jekyll site built with [gojekyll](https://github.com/reidransom/gojekyll).
 ## Prerequisites
 
 - [Go](https://golang.org/dl/) 1.21+
-- [just](https://github.com/casey/just) (task runner)
-- [Node.js](https://nodejs.org/) 20+ (optional, for testing)
 
 Install gojekyll:
 
@@ -17,8 +15,7 @@ go install github.com/reidransom/gojekyll@latest
 ## Quick Start
 
 ```sh
-# Start dev server
-just serve
+gojekyll serve
 ```
 
 The site will be available at http://localhost:4000
