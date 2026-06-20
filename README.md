@@ -4,9 +4,9 @@ A Jekyll site built with [gojekyll](https://github.com/reidransom/gojekyll).
 
 ## Prerequisites
 
-- [Go](https://golang.org/dl/) 1.21+
+- [gojekyll](https://github.com/reidransom/gojekyll) — the static site generator this site is built with.
 
-Install gojekyll:
+Install it:
 
 ```sh
 go install github.com/reidransom/gojekyll@latest
@@ -23,12 +23,25 @@ The site will be available at http://localhost:4000
 ## Common Tasks
 
 ```sh
-just                  # List all available commands
-just build            # Build the site
-just clean            # Remove generated files
-just setup            # Install test dependencies (Node.js required)
-just test             # Run Playwright tests
-just new-post "title" # Create a new blog post
+gojekyll serve            # Start the dev server with live reload
+gojekyll serve --drafts   # Serve including draft posts
+gojekyll build            # Build the site into _site/
+gojekyll clean            # Remove generated files
+gojekyll --help           # List all available commands
+```
+
+### New post
+
+Create a file in `_posts/` named `YYYY-MM-DD-title.md` with front matter:
+
+```markdown
+---
+layout: post
+title: "My Post Title"
+date: 2026-05-28
+---
+
+Post content here.
 ```
 
 ## Project Structure
@@ -55,20 +68,17 @@ brew install imagemagick pngquant oxipng
 Usage:
 
 ```sh
-just pngopt image.png       # Optimize PNG
-just imglg image.jpg        # Resize to ~1200px
-just crop image.png         # Trim whitespace
-just mkfavicon logo.svg     # Generate favicon set
-```
+# Optimize a PNG
+pngquant --quality=65-80 --speed 1 --output image.png image.png && oxipng -o 6 --strip safe --alpha image.png
 
-## Testing
+# Resize to ~1200px on the long edge
+magick image.jpg -resize 1440000@ image.jpg
 
-Playwright tests verify mobile responsiveness:
+# Trim surrounding whitespace
+magick image.png -trim +repage image.png
 
-```sh
-just test         # Run tests
-just test-ui      # Run with interactive UI
-just test-report  # View test report
+# Generate a multi-size favicon from an SVG or 512x512 PNG
+magick logo.svg -define icon:auto-resize=16,24,32,48,64,128 favicon.ico
 ```
 
 ## License
