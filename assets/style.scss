@@ -1,27 +1,128 @@
 ---
 ---
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
-
 @import
   "variables",
   "bootstrap/bootstrap",
   "bootswatch";
 
-// Custom font variables
-$font-family-heading: 'Bebas Neue', $font-family-sans-serif;
+// ---------------------------------------------------------------------------
+// Minima-style theming layer
+//
+// The site is built on Bootstrap (so the brand-application workflow keeps
+// working), but these overrides give it the look & feel of the classic Jekyll
+// "minima" theme: a centred ~800px single column, system fonts, a transparent
+// header with a dark top rule, blue links, and a light, quiet footer.
+// ---------------------------------------------------------------------------
+
+// Minima palette
+$minima-text:        #111111;
+$minima-background:  #fdfdfd;
+$minima-brand:       #2a7ae2;
+$minima-grey:        #828282;
+$minima-grey-light:  #e8e8e8;
+$minima-grey-dark:   #424242;
+$minima-content-width: 800px;
+
 $font-family-mono: ui-monospace, 'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', 'Oxygen Mono', 'Ubuntu Monospace', 'Source Code Pro', 'Fira Mono', 'Droid Sans Mono', 'Courier New', monospace;
 
 html {
   scroll-behavior: smooth;
 }
 
-// Custom heading font styling
-h1, h2, h3, h4, h5, h6, .hfont, .font-heading {
-  font-family: $font-family-heading;
+body {
+  color: $minima-text;
+  background-color: $minima-background;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
-// Custom monospace font styling
+// Headings use the same system stack as body text (no display font), with the
+// restrained weights/sizes minima is known for.
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+h1, .h1, .display-4, .display-5 { font-size: 2.1rem; font-weight: 600; }
+h2, .h2 { font-size: 1.6rem; }
+h3, .h3 { font-size: 1.3rem; }
+
 pre, code, .font-mono {
   font-family: $font-family-mono;
+}
+
+// Constrain every Bootstrap container to minima's narrow, centred column.
+.container,
+.container-fluid {
+  max-width: $minima-content-width;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// Links ---------------------------------------------------------------------
+a {
+  color: $minima-brand;
+  text-decoration: none;
+  &:hover { color: darken($minima-brand, 12%); text-decoration: underline; }
+}
+
+// Header --------------------------------------------------------------------
+// Strip the navbar's filled background; minima's header is a quiet rule.
+.site-header.navbar {
+  background-color: transparent !important;
+  border-top: 5px solid $minima-grey-dark;
+  border-bottom: 1px solid $minima-grey-light;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.navbar-brand {
+  font-size: 1.625rem;   // 26px
+  font-weight: 300;
+  letter-spacing: -1px;
+  color: $minima-grey-dark !important;
+}
+
+.site-header .nav-link {
+  color: $minima-grey-dark;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  &:hover { color: $minima-brand; }
+}
+
+// Content -------------------------------------------------------------------
+main {
+  padding-top: 1.5rem !important;
+  padding-bottom: 1.5rem !important;
+}
+
+// Post list (home page) -----------------------------------------------------
+.post-list {
+  li { margin-bottom: 1.75rem; }
+  .post-meta { color: $minima-grey; font-size: 0.875rem; }
+  .post-link { font-size: 1.5rem; font-weight: 400; }
+}
+
+// Footer --------------------------------------------------------------------
+footer.site-footer {
+  background-color: transparent !important;
+  border-top: 1px solid $minima-grey-light;
+  color: $minima-grey;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.site-footer,
+.site-footer p,
+.site-footer li,
+.site-footer .text-muted { color: $minima-grey !important; }
+
+.site-footer a { color: $minima-grey; }
+.site-footer a:hover { color: $minima-brand; }
+
+.footer-heading {
+  font-size: 1.125rem;
+  margin-bottom: 0.75rem;
+  color: $minima-grey-dark;
 }

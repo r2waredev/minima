@@ -22,18 +22,18 @@ layout: base
       {%- if page.list_title -%}
         <h2 class="h3 mb-4">{{ page.list_title }}</h2>
       {%- endif -%}
-      <ul class="list-unstyled">
+      <ul class="post-list list-unstyled">
       {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
         {%- for post in posts -%}
-        <li class="mb-4 pb-3 border-bottom">
-          <small class="text-muted d-block mb-2">{{ post.date | date: date_format }}</small>
-          <h3 class="h5 mb-2">
-            <a class="text-decoration-none" href="{{ post.url | relative_url }}">
+        <li>
+          <span class="post-meta d-block mb-1">{{ post.date | date: date_format }}</span>
+          <h3 class="mb-2">
+            <a class="post-link" href="{{ post.url | relative_url }}">
               {{ post.title | escape }}
             </a>
           </h3>
           {%- if site.minima.show_excerpts -%}
-            <div class="text-muted">{{ post.excerpt }}</div>
+            <div>{{ post.excerpt }}</div>
           {%- endif -%}
         </li>
         {%- endfor -%}
